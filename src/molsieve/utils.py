@@ -14,6 +14,9 @@ from typeguard import typechecked
 
 from .config import config
 
+SRC_DIR = os.path.dirname(os.path.abspath(__file__))
+CACHE_DIR = os.path.join(SRC_DIR, "cache")
+
 
 def remove_duplicates(arr: List[Any]):
     return list(set(arr))
@@ -126,21 +129,10 @@ def save_pickle(run: str, t: str, j: Any):
     """
 
     if config.SAVE_CACHE:
-        createDir("api/cache")
+        os.makedirs(CACHE_DIR, exist_ok=True)
 
-        with open(f"api/cache/{run}_{t}.pickle", "wb") as f:
+        with open(f"{CACHE_DIR}/{run}_{t}.pickle", "wb") as f:
             pickle.dump(j, f)
-
-
-@typechecked
-def createDir(path: str):
-    """
-    Creates a directory if it doesn't exist.
-
-    :param path str: The name of the directory.
-    """
-    if not os.path.exists(path):
-        os.mkdir(path)
 
 
 @typechecked
@@ -155,7 +147,7 @@ def load_pickle(run: str, t: str) -> Any:
 
     if config.LOAD_CACHE:
         try:
-            with open(f"api/cache/{run}_{t}.pickle", "rb") as f:
+            with open(f"{CACHE_DIR}/{run}_{t}.pickle", "rb") as f:
                 return pickle.load(f)
         except Exception:
             print(f"Calculating {run} {t} instead of using cached version.")

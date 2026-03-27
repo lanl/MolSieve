@@ -1,49 +1,58 @@
-[tool.poetry]
+[project]
 name = "MolSieve"
 version = "0.1.0"
 description = ""
-authors = ["Rostyslav Hnatyshyn <rostyslav.hnatyshyn@gmail.com>"]
+authors = [{ name = "Rostyslav Hnatyshyn", email = "rostyslav.hnatyshyn@gmail.com" }]
+requires-python = ">=3.10,<3.12"
+classifiers = []
+dependencies = [
+    "fastapi>=0.75.2,<0.76",
+    "ovito>=3.7.4,<4",
+    "neo4j>=5.13.0,<6",
+    "sse-starlette>=0.10.3,<0.11",
+    "celery[redis]>=5.2.6,<6",
+    "scipy>=1.8.0,<2",
+    "numpy>=1.22.3,<2",
+    "pydantic-requests>=0.1.4,<0.2",
+    "uvicorn[standard]>=0.17.6,<0.18",
+    "neomd",
+    "lammps",
+    "opencv-python>=4.5.5,<5",
+    "requests>=2.27.1,<3",
+    "aiocache>=0.11.1,<0.12",
+    "pygpcca>=1.0.3,<2",
+    "mpi4py>=3.1.3,<4",
+    "pymemcache>=4.0.0,<5",
+    "Cython>=0.29.32,<0.30",
+    "scikit-learn>=1.1.3,<2",
+    "networkx>=3.1,<4",
+    "trio>=0.22.0,<0.23",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.10,<3.12"
-fastapi = "^0.75.2"
-ovito = "^3.7.4"
-neo4j = "^5.13.0"
-sse-starlette = "^0.10.3"
-celery = {extras = ["redis"], version = "^5.2.6"}
-scipy = "^1.8.0"
-numpy = "^1.22.3"
-pydantic-requests = "^0.1.4"
-uvicorn = {extras = ["standard"], version = "^0.17.6"}
-neomd = {path = "./neomd/", develop = true}
-lammps = {path = "./lammps/python/"}
-opencv-python = "^4.5.5"
-requests = "^2.27.1"
-aiocache = "^0.11.1"
-pygpcca = "^1.0.3"
-mpi4py = "^3.1.3"
-pymemcache = "^4.0.0"
-Cython = "^0.29.32"
-scikit-learn = "^1.1.3"
-networkx = "^3.1"
-pytest = "^7.2.2"
-trio = "^0.22.0"
+[dependency-groups]
+dev = [
+    "pytest>=7.2.2,<8",
+    "pyright>=1.1.244,<2",
+    "black>=22.3.0,<23",
+    "flake8>=5.0.4,<6",
+    "ipython>=8.5.0,<9",
+    "jupyter>=1.0.0,<2",
+    "flake8>=5.0.4,<6",
+    "isort>=5.12.0,<6",
+    "httpx>=0.23.3,<0.24",
+]
 
-[tool.poetry.dev-dependencies]
-pyright = "^1.1.244"
-black = "^22.3.0"
-flake8 = "^5.0.4"
+[tool.uv]
+default-groups = "all"
+build-constraint-dependencies = ["setuptools==69.5.1"]
 
-[tool.poetry.group.dev.dependencies]
-ipython = "^8.5.0"
-jupyter = "^1.0.0"
-flake8 = "^5.0.4"
-isort = "^5.12.0"
-httpx = "^0.23.3"
+[tool.uv.sources]
+neomd = { path = "./neomd/", editable = true }
+lammps = { path = "./lammps/python/" }
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.10.2,<0.11.0"]
+build-backend = "uv_build"
 
 [tool.black]
 line-length = 79
@@ -53,9 +62,7 @@ profile = "black"
 multi_line_output = 3
 
 [tool.pyright]
-include = ["api", "api_tests"]
+include = ["src"]
 exclude = [ ".venv"]
 venvPath = "."
 venv = ".venv"
-
-executionEnviornments = [{ root = "api" }]

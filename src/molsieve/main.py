@@ -20,16 +20,19 @@ os.environ["DISPLAY"] = ""
 
 app = FastAPI()
 
+try:
+    app.mount("/", StaticFiles(directory=f"{this_dir}/build"), name="static")
 
-@app.get("/")
-def frontend():
-    return RedirectResponse(url="/index.html", status_code=303)
-
+    @app.get("/")
+    def frontend():
+        return RedirectResponse(url="/index.html", status_code=303)
+except RuntimeError as e:
+    print(
+        "WARNING: Could not mount compiled frontend. Please run `npm run build` in `frontend` and copy `build` to `src/molsieve` to use the compiled version of the frontend."
+    )
 
 app.include_router(scripts.router)
 app.include_router(data.router)
 app.include_router(calculate.router)
 app.include_router(worker.router)
 logging.basicConfig(filename="molsieve.log", level=logging.INFO)
-
-app.mount("/", StaticFiles(directory=f"{this_dir}/build"), name="static")
